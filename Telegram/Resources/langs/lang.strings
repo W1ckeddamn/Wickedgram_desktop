@@ -9337,3 +9337,29 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 "lng_passcode_strength_advice_fine" = "This passcode is hard to guess.";
 
 // Keys finished
+
+// WickedGram AI Agent Bridge - Profile Management
+"lng_agent_bridge_title" = "AI Agent Bridge";
+"lng_agent_bridge_profiles" = "Agent Profiles";
+"lng_agent_bridge_no_profiles" = "No profiles configured";
+"lng_agent_bridge_create_profile" = "Create Profile";
+"lng_agent_bridge_profile_name" = "Profile Name";
+"lng_agent_bridge_select_account" = "Account";
+"lng_agent_bridge_select_chats" = "Allowed Chats";
+"lng_agent_bridge_permissions" = "Permissions";
+"lng_agent_bridge_perm_read" = "Read history";
+"lng_agent_bridge_perm_search" = "Search messages";
+"lng_agent_bridge_perm_attachments" = "Download files";
+"lng_agent_bridge_perm_send" = "Send messages";
+"lng_agent_bridge_perm_send_files" = "Send files";
+"lng_agent_bridge_perm_mark_read" = "Mark as read";
+"lng_agent_bridge_perm_typing" = "Typing indicator";
+"lng_agent_bridge_perm_ui_open" = "Open in UI";
+"lng_agent_bridge_enabled" = "Enabled";
+"lng_agent_bridge_disabled" = "Disabled";
+"lng_agent_bridge_token_label" = "Bearer Token";
+"lng_agent_bridge_copy_token" = "Copy Token";
+"lng_agent_bridge_rotate_token" = "Rotate Token";
+"lng_agent_bridge_export_config" = "Export Config";
+"lng_agent_bridge_remove_profile" = "Remove Profile";
+"lng_agent_bridge_configure" = "Configure";

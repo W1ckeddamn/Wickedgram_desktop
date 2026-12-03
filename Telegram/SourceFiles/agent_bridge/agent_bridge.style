@@ -1,0 +1,43 @@
+/*
+This file is part of WickedGram Desktop,
+the Telegram Desktop fork with enhanced features.
+
+For license and copyright information please follow this link:
+https://github.com/W1ckeddamn/WickedGram/blob/dev/LEGAL
+*/
+
+using "ui/basic.style";
+using "ui/widgets/widgets.style";
+using "boxes/boxes.style";
+
+agentProfilePadding: margins(22px, 10px, 22px, 10px);
+agentProfileNameStyle: FlatLabel(boxLabel) {
+	style: TextStyle(defaultTextStyle) {
+		font: font(14px semibold);
+	}
+}
+agentProfileAccountStyle: FlatLabel(boxLabel) {
+	textFg: windowSubTextFg;
+	style: TextStyle(defaultTextStyle) {
+		font: font(13px);
+	}
+}
+agentProfileChatsStyle: FlatLabel(boxLabel) {
+	textFg: windowSubTextFg;
+	style: TextStyle(defaultTextStyle) {
+		font: font(12px);
+	}
+}
+agentProfileButtonPadding: margins(0px, 8px, 0px, 8px);
+agentPermissionCheckbox: Checkbox(defaultBoxCheckbox) {
+	textFg: boxTextFg;
+	style: TextStyle(defaultTextStyle) {
+		font: font(13px);
+	}
+}
+agentTokenLabel: FlatLabel(boxLabel) {
+	style: TextStyle(defaultTextStyle) {
+		font: font(fsize, monospace);
+	}
+	textFg: msgFileThumbLinkFg;
+}
