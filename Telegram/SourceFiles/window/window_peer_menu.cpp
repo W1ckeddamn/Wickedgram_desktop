@@ -8,6 +8,9 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "window/window_peer_menu.h"
 
 #include "wicked/wicked_config.h"
+#include "wicked/wicked_archive_box.h"
+#include "wicked/wicked_lang.h"
+#include "wicked/wicked_message_archive.h"
 
 #include "base/call_delayed.h"
 #include "menu/menu_check_item.h"
@@ -1716,6 +1719,15 @@ void Filler::fill() {
 			: u"Защитить хранилище чата от автоочистки"_q, [=] {
 			Wicked::Config::SetVaultChatProtected(key, !protectedChat);
 		}, &st::menuIconArchive);
+		if (!Wicked::Archive::Deleted(_peer).empty()) {
+			const auto peer = _peer;
+			const auto show = _controller->uiShow();
+			_addAction(Wicked::Tr(
+				u"Удалённые сообщения"_q,
+				u"Deleted messages"_q), [=] {
+				Wicked::ShowDeletedMessagesBox(show, peer);
+			}, &st::menuIconDelete);
+		}
 	}
 	if (_folder) {
 		fillArchiveActions();

@@ -229,7 +229,7 @@ void PrivacyBox(not_null<Ui::GenericBox*> box) {
 	box->addRow(
 		object_ptr<Ui::FlatLabel>(
 			box,
-			u"Сохраняет удалённые собеседником сообщения в чате и помечает их меткой 🗑 [Удалено]."_q,
+			u"Сохраняет удалённые собеседником сообщения: до перезапуска они остаются в чате с меткой 🗑, а после — доступны в меню чата «Удалённые сообщения». Архив хранится на диске без шифрования."_q,
 			st::boxDividerLabel),
 		st::settingsCheckboxPadding);
 
@@ -243,7 +243,7 @@ void PrivacyBox(not_null<Ui::GenericBox*> box) {
 	box->addRow(
 		object_ptr<Ui::FlatLabel>(
 			box,
-			u"Сохраняет исходный текст сообщений до правок собеседника и показывает старую версию."_q,
+			u"Сохраняет прежние версии сообщений после правок собеседника. Посмотреть их можно через «История изменений» в контекстном меню сообщения."_q,
 			st::boxDividerLabel),
 		st::settingsCheckboxPadding);
 

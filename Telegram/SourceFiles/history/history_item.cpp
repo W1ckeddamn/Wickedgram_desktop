@@ -9,6 +9,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 
 #include "wicked/wicked_config.h"
 #include "wicked/wicked_vault.h"
+#include "wicked/wicked_message_archive.h"
 
 #include "api/api_premium.h"
 #include "api/api_sensitive_content.h"
@@ -2398,6 +2399,7 @@ void HistoryItem::markDeletedByRemote() {
 		return;
 	}
 	_deletedByRemote = true;
+	Wicked::Archive::RecordDeleted(this);
 	auto text = originalText();
 	const auto deletedPrefix = u"🗑 [Удалено] "_q;
 	if (text.text.isEmpty()) {
@@ -2584,10 +2586,7 @@ void HistoryItem::applyEdition(HistoryMessageEdition &&edition) {
 		&& !_text.empty()
 		&& _text.text != updatedText.text
 		&& !out()) {
-		const auto prev = _text.text;
-		if (!prev.contains(u"[Изменено. Было:"_q)) {
-			updatedText.text += u"\n\n✏️ [Изменено. Было: "_q + prev + u"]"_q;
-		}
+		Wicked::Archive::RecordEdit(this, _text.text);
 	}
 	if (updatingSavedLocalEdit) {
 		Get<HistoryMessageSavedMediaData>()->text = std::move(updatedText);

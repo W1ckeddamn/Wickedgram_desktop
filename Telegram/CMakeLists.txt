@@ -2496,12 +2496,18 @@ PRIVATE
     window/themes/window_themes_generate_name.cpp
     window/themes/window_themes_generate_name.h
 
+    wicked/wicked_archive_box.cpp
+    wicked/wicked_archive_box.h
     wicked/wicked_backup.cpp
     wicked/wicked_backup.h
     wicked/wicked_chat_exporter.cpp
     wicked/wicked_chat_exporter.h
+    wicked/wicked_lang.cpp
+    wicked/wicked_lang.h
     wicked/wicked_lyrics.cpp
     wicked/wicked_lyrics.h
+    wicked/wicked_message_archive.cpp
+    wicked/wicked_message_archive.h
     wicked/wicked_network_boost.cpp
     wicked/wicked_network_boost.h
     wicked/wicked_config.cpp
