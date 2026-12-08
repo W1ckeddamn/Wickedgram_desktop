@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0.15" y1="0" x2="0.75" y2="1">
+      <stop offset="0" stop-color="#111318"/>
+      <stop offset="1" stop-color="#000000"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#DDE3EA"/>
+    </linearGradient>
+    <filter id="drop" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="3" dy="10" stdDeviation="12" flood-color="#000" flood-opacity="0.28"/>
+    </filter>
+    <mask id="cut">
+      <rect width="1024" height="1024" fill="#fff"/>
+      <path d="M490.0,545.0 L546.6666666666666,655.0 L575,589.0 L603.3333333333334,655.0 L660.0,545.0" fill="none" stroke="#000" stroke-width="24" stroke-linecap="butt" stroke-linejoin="miter" transform="rotate(-43 575 600)"/>
+    </mask>
+  </defs>
+  <circle cx="512.0" cy="512.0" r="512.0" fill="url(#bg)"/>
+  <path d="M723,346 L713,336 L695,334 L622,358 L257,513 L233,527 L228,535 L228,541 L242,554 L296,572 L338,582 L364,581 L393,568 L592,436 L599,436 L604,442 L600,452 L458,588 L445,606 L444,617 L451,629 L464,640 L605,735 L626,744 L647,744 L662,731 L670,712 L718,428 L725,371 Z" fill="url(#paper)" filter="url(#drop)" mask="url(#cut)"/>
+</svg>
