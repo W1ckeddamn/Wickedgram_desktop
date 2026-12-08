@@ -7,7 +7,6 @@ https://github.com/W1ckeddamn/WickedGram/blob/dev/LEGAL
 */
 #include "agent_policy.h"
 
-#include "agent_bridge/agent_settings.h"
 #include "base/algorithm.h"
 
 #include <algorithm>

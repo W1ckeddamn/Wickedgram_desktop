@@ -6,8 +6,6 @@ nice_target_sources(test_agent_bridge_policy ${src_loc}
 PRIVATE
     agent_bridge/agent_policy.h
     agent_bridge/agent_policy.cpp
-    agent_bridge/agent_settings.h
-    agent_bridge/agent_settings.cpp
     tests/agent_bridge/policy_tests.cpp
 )
 target_link_libraries(test_agent_bridge_policy
@@ -30,8 +28,6 @@ PRIVATE
     agent_bridge/agent_policy.cpp
     agent_bridge/agent_server.h
     agent_bridge/agent_server.cpp
-    agent_bridge/agent_settings.h
-    agent_bridge/agent_settings.cpp
     tests/agent_bridge/http_server_tests.cpp
 )
 target_link_libraries(test_agent_bridge_http

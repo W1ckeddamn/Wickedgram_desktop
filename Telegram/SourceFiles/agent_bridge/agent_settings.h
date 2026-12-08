@@ -4,6 +4,8 @@ an open-source fork of Telegram Desktop.
 */
 #pragma once
 
+#include "base/basic_types.h"
+
 #include <QtCore/QString>
 #include <rpl/event_stream.h>
 #include <rpl/producer.h>

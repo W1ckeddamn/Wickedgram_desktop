@@ -7,10 +7,13 @@ https://github.com/W1ckeddamn/WickedGram/blob/dev/LEGAL
 */
 #pragma once
 
+#include "base/basic_types.h"
 #include "base/expected.h"
 
-#include <QString>
-#include <QHash>
+#include <QtCore/QHash>
+#include <QtCore/QSet>
+#include <QtCore/QString>
+#include <QtCore/QStringList>
 #include <vector>
 
 namespace AgentBridge {
