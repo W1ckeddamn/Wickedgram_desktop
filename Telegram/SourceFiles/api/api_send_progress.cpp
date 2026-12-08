@@ -154,7 +154,7 @@ void SendProgressManager::send(const Key &key, int progress) {
 }
 
 bool SendProgressManager::skipRequest(const Key &key) const {
-	if (Wicked::Config::GhostMode() || Wicked::Config::StealthTyping()) {
+	if (Wicked::Config::ShouldHideTyping()) {
 		return true;
 	}
 	const auto user = key.history->peer->asUser();

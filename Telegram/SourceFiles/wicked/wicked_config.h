@@ -29,6 +29,33 @@ public:
 	[[nodiscard]] static rpl::producer<bool> GhostModeValue();
 	static void SetGhostMode(bool enabled);
 
+	[[nodiscard]] static bool GhostHideOnline();
+	[[nodiscard]] static rpl::producer<bool> GhostHideOnlineValue();
+	static void SetGhostHideOnline(bool enabled);
+
+	[[nodiscard]] static bool GhostNoRead();
+	[[nodiscard]] static rpl::producer<bool> GhostNoReadValue();
+	static void SetGhostNoRead(bool enabled);
+
+	[[nodiscard]] static bool GhostNoStories();
+	[[nodiscard]] static rpl::producer<bool> GhostNoStoriesValue();
+	static void SetGhostNoStories(bool enabled);
+
+	[[nodiscard]] static bool GhostNoTyping();
+	[[nodiscard]] static rpl::producer<bool> GhostNoTypingValue();
+	static void SetGhostNoTyping(bool enabled);
+
+	[[nodiscard]] static bool GhostReadOnSend();
+	[[nodiscard]] static rpl::producer<bool> GhostReadOnSendValue();
+	static void SetGhostReadOnSend(bool enabled);
+
+	[[nodiscard]] static bool ShouldHideOnline();
+	[[nodiscard]] static rpl::producer<bool> ShouldHideOnlineValue();
+	[[nodiscard]] static bool ShouldBlockReads();
+	[[nodiscard]] static bool ShouldBlockStoryViews();
+	[[nodiscard]] static bool ShouldHideTyping();
+	[[nodiscard]] static bool ShouldReadOnSend();
+
 	[[nodiscard]] static bool StealthTyping();
 	[[nodiscard]] static rpl::producer<bool> StealthTypingValue();
 	static void SetStealthTyping(bool enabled);
@@ -211,6 +238,11 @@ private:
 	rpl::variable<bool> _bypassContentProtection = false;
 	rpl::variable<bool> _ghostMode = false;
 	rpl::variable<bool> _stealthTyping = false;
+	rpl::variable<bool> _ghostHideOnline = true;
+	rpl::variable<bool> _ghostNoRead = true;
+	rpl::variable<bool> _ghostNoStories = true;
+	rpl::variable<bool> _ghostNoTyping = true;
+	rpl::variable<bool> _ghostReadOnSend = false;
 	rpl::variable<bool> _antiDeleteMessages = true;
 	rpl::variable<bool> _saveEditHistory = true;
 	rpl::variable<bool> _socialLinkFixer = true;

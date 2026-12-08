@@ -1392,7 +1392,7 @@ void Stories::toggleHidden(
 void Stories::sendMarkAsReadRequest(
 		not_null<PeerData*> peer,
 		StoryId tillId) {
-	if (Wicked::Config::GhostMode()) {
+	if (Wicked::Config::ShouldBlockStoryViews()) {
 		return;
 	}
 	const auto peerId = peer->id;
@@ -1440,6 +1440,9 @@ void Stories::sendMarkAsReadRequests() {
 
 void Stories::sendIncrementViewsRequests() {
 	if (_incrementViewsPending.empty()) {
+		return;
+	} else if (Wicked::Config::ShouldBlockStoryViews()) {
+		_incrementViewsPending.clear();
 		return;
 	}
 	struct Prepared {

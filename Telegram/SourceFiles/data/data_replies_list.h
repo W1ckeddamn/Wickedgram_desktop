@@ -34,6 +34,7 @@ public:
 	void apply(const MessageUpdate &update);
 	void apply(const TopicUpdate &update);
 	void applyDifferenceTooLong();
+	void readOnSend();
 
 	[[nodiscard]] rpl::producer<MessagesSlice> source(
 		MessagePosition aroundId,
@@ -127,6 +128,7 @@ private:
 
 	base::Timer _readRequestTimer;
 	mtpRequestId _readRequestId = 0;
+	bool _ghostReadBypass = false;
 
 	mtpRequestId _reloadUnreadCountRequestId = 0;
 

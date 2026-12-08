@@ -6,6 +6,10 @@ an open-source fork of Telegram Desktop.
 
 #include "storage/localstorage.h"
 
+#include <rpl/combine.h>
+#include <rpl/distinct_until_changed.h>
+#include <rpl/map.h>
+
 #include <QtCore/QFile>
 #include <QtCore/QDir>
 #include <QtCore/QJsonDocument>
@@ -362,6 +366,110 @@ void Config::SetGhostMode(bool enabled) {
 		Instance()._ghostMode = enabled;
 		Instance().save();
 	}
+}
+
+bool Config::GhostHideOnline() {
+	return Instance()._ghostHideOnline.current();
+}
+
+rpl::producer<bool> Config::GhostHideOnlineValue() {
+	return Instance()._ghostHideOnline.value();
+}
+
+void Config::SetGhostHideOnline(bool enabled) {
+	if (Instance()._ghostHideOnline.current() != enabled) {
+		Instance()._ghostHideOnline = enabled;
+		Instance().save();
+	}
+}
+
+bool Config::GhostNoRead() {
+	return Instance()._ghostNoRead.current();
+}
+
+rpl::producer<bool> Config::GhostNoReadValue() {
+	return Instance()._ghostNoRead.value();
+}
+
+void Config::SetGhostNoRead(bool enabled) {
+	if (Instance()._ghostNoRead.current() != enabled) {
+		Instance()._ghostNoRead = enabled;
+		Instance().save();
+	}
+}
+
+bool Config::GhostNoStories() {
+	return Instance()._ghostNoStories.current();
+}
+
+rpl::producer<bool> Config::GhostNoStoriesValue() {
+	return Instance()._ghostNoStories.value();
+}
+
+void Config::SetGhostNoStories(bool enabled) {
+	if (Instance()._ghostNoStories.current() != enabled) {
+		Instance()._ghostNoStories = enabled;
+		Instance().save();
+	}
+}
+
+bool Config::GhostNoTyping() {
+	return Instance()._ghostNoTyping.current();
+}
+
+rpl::producer<bool> Config::GhostNoTypingValue() {
+	return Instance()._ghostNoTyping.value();
+}
+
+void Config::SetGhostNoTyping(bool enabled) {
+	if (Instance()._ghostNoTyping.current() != enabled) {
+		Instance()._ghostNoTyping = enabled;
+		Instance().save();
+	}
+}
+
+bool Config::GhostReadOnSend() {
+	return Instance()._ghostReadOnSend.current();
+}
+
+rpl::producer<bool> Config::GhostReadOnSendValue() {
+	return Instance()._ghostReadOnSend.value();
+}
+
+void Config::SetGhostReadOnSend(bool enabled) {
+	if (Instance()._ghostReadOnSend.current() != enabled) {
+		Instance()._ghostReadOnSend = enabled;
+		Instance().save();
+	}
+}
+
+bool Config::ShouldHideOnline() {
+	return GhostMode() && GhostHideOnline();
+}
+
+rpl::producer<bool> Config::ShouldHideOnlineValue() {
+	return rpl::combine(
+		GhostModeValue(),
+		GhostHideOnlineValue()
+	) | rpl::map([](bool ghost, bool hide) {
+		return ghost && hide;
+	}) | rpl::distinct_until_changed();
+}
+
+bool Config::ShouldBlockReads() {
+	return GhostMode() && GhostNoRead();
+}
+
+bool Config::ShouldBlockStoryViews() {
+	return GhostMode() && GhostNoStories();
+}
+
+bool Config::ShouldHideTyping() {
+	return StealthTyping() || (GhostMode() && GhostNoTyping());
+}
+
+bool Config::ShouldReadOnSend() {
+	return ShouldBlockReads() && GhostReadOnSend();
 }
 
 bool Config::StealthTyping() {
@@ -846,6 +954,21 @@ void Config::load() {
 	if (obj.contains("stealthTyping")) {
 		_stealthTyping = obj.value("stealthTyping").toBool(false);
 	}
+	if (obj.contains("ghostHideOnline")) {
+		_ghostHideOnline = obj.value("ghostHideOnline").toBool(true);
+	}
+	if (obj.contains("ghostNoRead")) {
+		_ghostNoRead = obj.value("ghostNoRead").toBool(true);
+	}
+	if (obj.contains("ghostNoStories")) {
+		_ghostNoStories = obj.value("ghostNoStories").toBool(true);
+	}
+	if (obj.contains("ghostNoTyping")) {
+		_ghostNoTyping = obj.value("ghostNoTyping").toBool(true);
+	}
+	if (obj.contains("ghostReadOnSend")) {
+		_ghostReadOnSend = obj.value("ghostReadOnSend").toBool(false);
+	}
 	if (obj.contains("antiDeleteMessages")) {
 		_antiDeleteMessages = obj.value("antiDeleteMessages").toBool(true);
 	}
@@ -980,6 +1103,11 @@ void Config::save() {
 	obj.insert("bypassContentProtection", _bypassContentProtection.current());
 	obj.insert("ghostMode", _ghostMode.current());
 	obj.insert("stealthTyping", _stealthTyping.current());
+	obj.insert("ghostHideOnline", _ghostHideOnline.current());
+	obj.insert("ghostNoRead", _ghostNoRead.current());
+	obj.insert("ghostNoStories", _ghostNoStories.current());
+	obj.insert("ghostNoTyping", _ghostNoTyping.current());
+	obj.insert("ghostReadOnSend", _ghostReadOnSend.current());
 	obj.insert("antiDeleteMessages", _antiDeleteMessages.current());
 	obj.insert("saveEditHistory", _saveEditHistory.current());
 	obj.insert("socialLinkFixer", _socialLinkFixer.current());

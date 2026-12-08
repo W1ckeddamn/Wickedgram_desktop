@@ -780,6 +780,17 @@ void MainMenu::setupMenu() {
 		controller->showSettings();
 	});
 
+	const auto ghostToggle = addAction(
+		rpl::single(u"Режим невидимки"_q),
+		{ &st::menuIconStealth }
+	)->toggleOn(Wicked::Config::GhostModeValue());
+	ghostToggle->toggledChanges(
+	) | rpl::filter([](bool enabled) {
+		return (enabled != Wicked::Config::GhostMode());
+	}) | rpl::on_next([](bool enabled) {
+		Wicked::Config::SetGhostMode(enabled);
+	}, ghostToggle->lifetime());
+
 	_nightThemeToggle = addAction(
 		tr::lng_menu_night_mode(),
 		{ &st::menuIconNightMode }

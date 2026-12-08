@@ -76,11 +76,15 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/boxes/confirm_box.h"
 #include "apiwrap.h"
 #include "ui/text/format_values.h" // Ui::FormatPhone
+#include "wicked/wicked_config.h"
+
+#include <rpl/skip.h>
 
 namespace Api {
 namespace {
 
 constexpr auto kChannelGetDifferenceLimit = 100;
+constexpr auto kGhostOfflineDelay = crl::time(1500);
 
 // 1s wait after show channel history before sending getChannelDifference.
 constexpr auto kWaitForChannelGetDifference = crl::time(1000);
@@ -240,8 +244,18 @@ Updates::Updates(not_null<Main::Session*> session)
 , _bySeqTimer([=] { getDifference(); })
 , _byMinChannelTimer([=] { getDifference(); })
 , _failDifferenceTimer([=] { getDifferenceAfterFail(); })
-, _idleFinishTimer([=] { checkIdleFinish(); }) {
+, _idleFinishTimer([=] { checkIdleFinish(); })
+, _ghostOfflineTimer([=] {
+	if (Wicked::Config::ShouldHideOnline() && !Core::Quitting()) {
+		api().request(MTPaccount_UpdateStatus(MTP_bool(true))).send();
+	}
+}) {
 	_ptsWaiter.setRequesting(true);
+
+	Wicked::Config::ShouldHideOnlineValue(
+	) | rpl::skip(1) | rpl::on_next([=] {
+		updateOnline();
+	}, _lifetime);
 
 	session->account().mtpUpdates(
 	) | rpl::on_next([=](const MTPUpdates &updates) {
@@ -982,6 +996,12 @@ void Updates::updateOnline(crl::time lastNonIdleTime) {
 	updateOnline(lastNonIdleTime, false);
 }
 
+void Updates::reassertGhostOffline() {
+	if (Wicked::Config::ShouldHideOnline()) {
+		_ghostOfflineTimer.callOnce(kGhostOfflineDelay);
+	}
+}
+
 bool Updates::isIdle() const {
 	return _isIdle.current();
 }
@@ -1016,6 +1036,9 @@ void Updates::updateOnline(crl::time lastNonIdleTime, bool gotOtherOffline) {
 				int(config.offlineIdleTimeout - idle));
 			Assert(updateIn >= 0);
 		}
+	}
+	if (Wicked::Config::ShouldHideOnline()) {
+		isOnline = false;
 	}
 	auto ms = crl::now();
 	if (isOnline != _lastWasOnline

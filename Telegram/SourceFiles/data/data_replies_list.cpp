@@ -23,6 +23,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "core/application.h"
 #include "lang/lang_keys.h"
 #include "apiwrap.h"
+#include "wicked/wicked_config.h"
 
 namespace Data {
 namespace {
@@ -947,7 +948,18 @@ void RepliesList::readTill(
 	}
 }
 
+void RepliesList::readOnSend() {
+	if (Wicked::Config::ShouldBlockReads()) {
+		_ghostReadBypass = true;
+		sendReadTillRequest();
+	}
+}
+
 void RepliesList::sendReadTillRequest() {
+	if (Wicked::Config::ShouldBlockReads() && !base::take(_ghostReadBypass)) {
+		_readRequestTimer.cancel();
+		return;
+	}
 	if (_readRequestTimer.isActive()) {
 		_readRequestTimer.cancel();
 	}

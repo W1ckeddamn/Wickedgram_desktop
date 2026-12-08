@@ -63,6 +63,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "data/data_saved_messages.h"
 #include "data/data_saved_music.h"
 #include "data/data_saved_sublist.h"
+#include "data/data_replies_list.h"
 #include "data/data_search_controller.h"
 #include "data/data_session.h"
 #include "data/data_channel.h"
@@ -1463,7 +1464,7 @@ void ApiWrap::migrateFail(not_null<PeerData*> peer, const QString &error) {
 
 void ApiWrap::markContentsRead(
 		const base::flat_set<not_null<HistoryItem*>> &items) {
-	if (Wicked::Config::GhostMode()) {
+	if (Wicked::Config::ShouldBlockReads()) {
 		return;
 	}
 	auto markedIds = QVector<MTPint>();
@@ -1497,7 +1498,7 @@ void ApiWrap::markContentsRead(
 }
 
 void ApiWrap::markContentsRead(not_null<HistoryItem*> item) {
-	if (Wicked::Config::GhostMode()) {
+	if (Wicked::Config::ShouldBlockReads()) {
 		return;
 	}
 	if (!item->markContentsRead(true) || !item->isRegular()) {
@@ -3884,8 +3885,19 @@ void ApiWrap::sendAction(const SendAction &action) {
 		} else {
 			_session->data().histories().readInbox(action.history);
 		}
+		if (Wicked::Config::ShouldReadOnSend()) {
+			if (topic) {
+				topic->replies()->readOnSend();
+			} else if (sublist && sublist->parentChat()) {
+				sublist->readOnSend();
+			} else {
+				_session->data().histories().readInboxOnSend(
+					action.history);
+			}
+		}
 		action.history->getReadyFor(ShowAtTheEndMsgId);
 	}
+	_session->updates().reassertGhostOffline();
 	_sendActions.fire_copy(action);
 }
 

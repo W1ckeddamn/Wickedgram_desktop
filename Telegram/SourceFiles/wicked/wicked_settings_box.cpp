@@ -21,6 +21,8 @@ an open-source fork of Telegram Desktop.
 #include "ui/widgets/buttons.h"
 #include "ui/toast/toast.h"
 #include "ui/layers/generic_box.h"
+#include "ui/wrap/slide_wrap.h"
+#include "ui/wrap/vertical_layout.h"
 #include "styles/style_boxes.h"
 #include "styles/style_layers.h"
 #include "styles/style_settings.h"
@@ -67,6 +69,62 @@ void AddToggle(
 		QMargins());
 	button->toggleOn(std::move(value));
 	button->toggledChanges() | rpl::on_next(std::move(save), button->lifetime());
+}
+
+void AddLayoutToggle(
+		not_null<Ui::VerticalLayout*> container,
+		const QString &text,
+		rpl::producer<bool> value,
+		Fn<void(bool)> save) {
+	const auto button = container->add(
+		object_ptr<Ui::SettingsButton>(
+			container,
+			rpl::single(text),
+			st::settingsButtonNoIcon));
+	button->toggleOn(std::move(value));
+	button->toggledChanges() | rpl::on_next(std::move(save), button->lifetime());
+}
+
+void AddGhostOptions(not_null<Ui::GenericBox*> box) {
+	const auto wrap = box->addRow(
+		object_ptr<Ui::SlideWrap<Ui::VerticalLayout>>(
+			box,
+			object_ptr<Ui::VerticalLayout>(box)),
+		QMargins());
+	const auto inner = wrap->entity();
+	AddLayoutToggle(
+		inner,
+		u"Скрывать онлайн-статус"_q,
+		Config::GhostHideOnlineValue(),
+		Config::SetGhostHideOnline);
+	AddLayoutToggle(
+		inner,
+		u"Не отправлять прочтение сообщений"_q,
+		Config::GhostNoReadValue(),
+		Config::SetGhostNoRead);
+	AddLayoutToggle(
+		inner,
+		u"Не отмечать просмотр историй"_q,
+		Config::GhostNoStoriesValue(),
+		Config::SetGhostNoStories);
+	AddLayoutToggle(
+		inner,
+		u"Не отправлять статус набора"_q,
+		Config::GhostNoTypingValue(),
+		Config::SetGhostNoTyping);
+	AddLayoutToggle(
+		inner,
+		u"Читать чат при отправке сообщения"_q,
+		Config::GhostReadOnSendValue(),
+		Config::SetGhostReadOnSend);
+	inner->add(
+		object_ptr<Ui::FlatLabel>(
+			inner,
+			u"Отправив сообщение, вы отметите чат прочитанным: собеседник всё равно увидит ваш ответ."_q,
+			st::boxDividerLabel),
+		st::settingsCheckboxPadding);
+	wrap->toggleOn(Config::GhostModeValue());
+	wrap->finishAnimating();
 }
 
 void AddValueChoice(
@@ -142,9 +200,10 @@ void PrivacyBox(not_null<Ui::GenericBox*> box) {
 	box->addRow(
 		object_ptr<Ui::FlatLabel>(
 			box,
-			u"Скрывает факт прочтения входящих сообщений, голосовых заметок и просмотр историй от собеседников."_q,
+			u"Скрывает онлайн, прочтение сообщений, голосовых и историй. Быстро переключается из главного меню."_q,
 			st::boxDividerLabel),
 		st::settingsCheckboxPadding);
+	AddGhostOptions(box);
 
 	// Toggle: Stealth Typing
 	AddToggle(

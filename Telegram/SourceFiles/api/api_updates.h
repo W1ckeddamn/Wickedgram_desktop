@@ -45,6 +45,7 @@ public:
 	[[nodiscard]] int32 pts() const;
 
 	void updateOnline(crl::time lastNonIdleTime = 0);
+	void reassertGhostOffline();
 	[[nodiscard]] bool isIdle() const;
 	[[nodiscard]] rpl::producer<bool> isIdleValue() const;
 	void checkIdleFinish(crl::time lastNonIdleTime = 0);
@@ -213,6 +214,7 @@ private:
 
 	mtpRequestId _onlineRequest = 0;
 	base::Timer _idleFinishTimer;
+	base::Timer _ghostOfflineTimer;
 	crl::time _lastSetOnline = 0;
 	bool _lastWasOnline = false;
 	rpl::variable<bool> _isIdle = false;

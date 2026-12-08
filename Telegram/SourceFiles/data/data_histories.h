@@ -62,6 +62,7 @@ public:
 	void readInboxTill(not_null<HistoryItem*> item);
 	void readInboxTill(not_null<History*> history, MsgId tillId);
 	void readInboxOnNewMessage(not_null<HistoryItem*> item);
+	void readInboxOnSend(not_null<History*> history);
 	void readClientSideMessage(not_null<HistoryItem*> item);
 	void sendPendingReadInbox(not_null<History*> history);
 	void reportDelivery(not_null<HistoryItem*> item);
@@ -260,6 +261,7 @@ private:
 		not_null<PeerData*>,
 		base::flat_set<MsgId>> _pendingDeliveryReport;
 	base::flat_set<not_null<PeerData*>> _deliveryReportSent;
+	base::flat_set<not_null<History*>> _ghostReadBypass;
 
 };
 

@@ -70,6 +70,7 @@ public:
 		const MTPDmonoForumDialog &dialog,
 		not_null<HistoryItem*> topItem);
 	void readTillEnd();
+	void readOnSend();
 	void requestChatListMessage();
 	void setRestorePinnedWhenNonEmpty(bool restore);
 
@@ -188,6 +189,7 @@ private:
 	base::Timer _readRequestTimer;
 	mtpRequestId _readRequestId = 0;
 	MsgId _sentReadTill = 0;
+	bool _ghostReadBypass = false;
 
 	bool _restorePinnedWhenNonEmpty = false;
 

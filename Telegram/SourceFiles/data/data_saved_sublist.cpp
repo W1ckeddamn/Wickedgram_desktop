@@ -9,6 +9,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 
 #include "api/api_unread_things.h"
 #include "apiwrap.h"
+#include "wicked/wicked_config.h"
 #include "core/application.h"
 #include "data/data_changes.h"
 #include "data/data_channel.h"
@@ -641,9 +642,20 @@ void SavedSublist::readTill(
 	Core::App().notifications().clearIncomingFromSublist(this);
 }
 
+void SavedSublist::readOnSend() {
+	if (Wicked::Config::ShouldBlockReads()) {
+		_ghostReadBypass = true;
+		sendReadTillRequest();
+	}
+}
+
 void SavedSublist::sendReadTillRequest() {
 	const auto parentChat = _parent->parentChat();
 	if (!parentChat) {
+		return;
+	}
+	if (Wicked::Config::ShouldBlockReads() && !base::take(_ghostReadBypass)) {
+		_readRequestTimer.cancel();
 		return;
 	}
 	if (_readRequestTimer.isActive()) {

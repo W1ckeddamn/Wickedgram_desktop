@@ -181,6 +181,7 @@ void Histories::unloadAll() {
 }
 
 void Histories::clearAll() {
+	_ghostReadBypass.clear();
 	_map.clear();
 }
 
@@ -350,6 +351,28 @@ void Histories::readInboxTill(
 	history->setInboxReadTill(tillId);
 	history->setUnreadCount(*stillUnread);
 	history->updateChatListEntry();
+}
+
+void Histories::readInboxOnSend(not_null<History*> history) {
+	if (!history->trackUnreadMessages()) {
+		return;
+	}
+	const auto last = history->lastServerMessage();
+	const auto tillId = std::max(
+		last ? last->id : MsgId(),
+		history->inboxReadTillId());
+	if (!IsServerMsgId(tillId)) {
+		return;
+	}
+	auto &state = _states[history];
+	if (state.sentReadTill >= tillId) {
+		checkEmptyState(history);
+		return;
+	}
+	_ghostReadBypass.emplace(history);
+	state.willReadTill = std::max(state.willReadTill, tillId);
+	state.willReadWhen = 0;
+	sendReadRequests();
 }
 
 void Histories::readInboxOnNewMessage(not_null<HistoryItem*> item) {
@@ -749,7 +772,8 @@ void Histories::sendReadRequests() {
 void Histories::sendReadRequest(not_null<History*> history, State &state) {
 	Expects(state.willReadTill > state.sentReadTill);
 
-	if (Wicked::Config::GhostMode()) {
+	if (Wicked::Config::ShouldBlockReads()
+		&& !_ghostReadBypass.remove(history)) {
 		state.willReadTill = 0;
 		state.willReadWhen = 0;
 		return;

@@ -37,6 +37,11 @@ QString BackupManager::ExportBackup(const QString &destinationPath) {
 	configObj.insert("bypassContentProtection", Config::BypassContentProtection());
 	configObj.insert("ghostMode", Config::GhostMode());
 	configObj.insert("stealthTyping", Config::StealthTyping());
+	configObj.insert("ghostHideOnline", Config::GhostHideOnline());
+	configObj.insert("ghostNoRead", Config::GhostNoRead());
+	configObj.insert("ghostNoStories", Config::GhostNoStories());
+	configObj.insert("ghostNoTyping", Config::GhostNoTyping());
+	configObj.insert("ghostReadOnSend", Config::GhostReadOnSend());
 	configObj.insert("antiDeleteMessages", Config::AntiDeleteMessages());
 	configObj.insert("saveEditHistory", Config::SaveEditHistory());
 	configObj.insert("socialLinkFixer", Config::SocialLinkFixer());
@@ -132,6 +137,21 @@ bool BackupManager::ImportBackup(const QString &filePath) {
 	}
 	if (configObj.contains("stealthTyping")) {
 		Config::SetStealthTyping(configObj.value("stealthTyping").toBool());
+	}
+	if (configObj.value("ghostHideOnline").isBool()) {
+		Config::SetGhostHideOnline(configObj.value("ghostHideOnline").toBool());
+	}
+	if (configObj.value("ghostNoRead").isBool()) {
+		Config::SetGhostNoRead(configObj.value("ghostNoRead").toBool());
+	}
+	if (configObj.value("ghostNoStories").isBool()) {
+		Config::SetGhostNoStories(configObj.value("ghostNoStories").toBool());
+	}
+	if (configObj.value("ghostNoTyping").isBool()) {
+		Config::SetGhostNoTyping(configObj.value("ghostNoTyping").toBool());
+	}
+	if (configObj.value("ghostReadOnSend").isBool()) {
+		Config::SetGhostReadOnSend(configObj.value("ghostReadOnSend").toBool());
 	}
 	if (configObj.contains("antiDeleteMessages")) {
 		Config::SetAntiDeleteMessages(configObj.value("antiDeleteMessages").toBool());
