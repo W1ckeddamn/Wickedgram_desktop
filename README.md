@@ -1,45 +1,43 @@
-# [Telegram Desktop][telegram_desktop] – Official Messenger
+# WickedGram Desktop
 
-This is the complete source code and the build instructions for the official [Telegram][telegram] messenger desktop client, based on the [Telegram API][telegram_api] and the [MTProto][telegram_proto] secure protocol.
+WickedGram is an unofficial fork of [Telegram Desktop](https://github.com/telegramdesktop/tdesktop) for Windows that adds privacy, archiving and convenience features. It uses the official [Telegram API](https://core.telegram.org) and the [MTProto](https://core.telegram.org/mtproto) protocol. It is not affiliated with Telegram.
 
-[![Version](https://badge.fury.io/gh/telegramdesktop%2Ftdesktop.svg)](https://github.com/telegramdesktop/tdesktop/releases)
-[![Build Status](https://github.com/telegramdesktop/tdesktop/workflows/Windows./badge.svg)](https://github.com/telegramdesktop/tdesktop/actions)
-[![Build Status](https://github.com/telegramdesktop/tdesktop/workflows/MacOS./badge.svg)](https://github.com/telegramdesktop/tdesktop/actions)
-[![Build Status](https://github.com/telegramdesktop/tdesktop/workflows/Linux./badge.svg)](https://github.com/telegramdesktop/tdesktop/actions)
-[![Built with Depot](https://img.shields.io/badge/Built%20with-Depot.dev-46A75A)](https://depot.dev)
+The source code is published under GPLv3 with OpenSSL exception, the license is available [here](LICENSE).
 
-[![Preview of Telegram Desktop][preview_image]][preview_image_url]
+## Download
 
-The source code is published under GPLv3 with OpenSSL exception, the license is available [here][license].
+Builds are published on the [Releases page](https://github.com/W1ckeddamn/WickedGram/releases). Every successful `dev` build becomes a `dev-build-*` prerelease, and installed dev builds update themselves through a signed WickedGram update feed, see [docs/wickedgram-updates.md](docs/wickedgram-updates.md). WickedGram never installs official Telegram updates.
 
-## Supported systems
+## Features
 
-The latest version is available for
+All features are off or conservative by default and are configured in **Settings → WickedGram Settings**. The interface is in Russian for Russian language packs and in English otherwise.
 
-* [Windows 7 and above (64 bit)](https://telegram.org/dl/desktop/win64) ([portable](https://telegram.org/dl/desktop/win64_portable))
-* [Windows 7 and above (32 bit)](https://telegram.org/dl/desktop/win) ([portable](https://telegram.org/dl/desktop/win_portable))
-* [macOS 10.13 and above](https://telegram.org/dl/desktop/mac)
-* [Linux static build for 64 bit](https://telegram.org/dl/desktop/linux)
-* [Snap](https://snapcraft.io/telegram-desktop)
-* [Flatpak](https://flathub.org/apps/details/org.telegram.desktop)
+**Privacy**
+- Ghost mode: hides your online status, read receipts (including forum topics and comments), story views and typing status. Every part can be toggled separately, a chat can be marked read automatically when you reply, and the mode has a quick switch in the main menu.
+- Keeps messages others delete and earlier versions of edited messages in a local per-account archive. See them with "Edit history" in the message menu and "Deleted messages" in the chat menu.
+- Bypass of content protection for copying, forwarding and saving media.
+- Confirmation before outgoing calls.
 
-## Old system versions
+**Streaming**
+- Streamer mode that masks phone numbers, other accounts, chat names, avatars, previews and notification contents.
 
-Version **4.9.9** was the last that supports older systems
+**Media**
+- Media vault that saves downloaded incoming media to a folder, with per-chat-type filters, size limits, retention and protected chats.
+- Synced lyrics from LRCLIB in the audio player.
+- Faster parallel downloads and uploads.
 
-* [macOS 10.12](https://updates.tdesktop.com/tmac/tsetup.4.9.9.dmg)
-* [Linux with glibc < 2.28 static build](https://updates.tdesktop.com/tlinux/tsetup.4.9.9.tar.xz)
+**Interface**
+- Fixed social media links and removal of tracking parameters.
+- Zalgo and direction-override filtering, seconds in message time, weekday in date badges.
+- Hiding the forward arrow and greeting sticker.
+- Estimated registration date and original names in profiles.
+- Up to 100 accounts.
 
-Version **2.4.4** was the last that supports older systems
+**Other**
+- Settings backup and restore as JSON.
+- Optional local agent bridge API for automation, see [docs/ai_agent_bridge.md](docs/ai_agent_bridge.md).
 
-* [OS X 10.10 and 10.11](https://updates.tdesktop.com/tosx/tsetup-osx.2.4.4.dmg)
-* [Linux static build for 32 bit](https://updates.tdesktop.com/tlinux32/tsetup32.2.4.4.tar.xz)
-
-Version **1.8.15** was the last that supports older systems
-
-* [Windows XP and Vista](https://updates.tdesktop.com/tsetup/tsetup.1.8.15.exe) ([portable](https://updates.tdesktop.com/tsetup/tportable.1.8.15.zip))
-* [OS X 10.8 and 10.9](https://updates.tdesktop.com/tmac/tsetup.1.8.15.dmg)
-* [OS X 10.6 and 10.7](https://updates.tdesktop.com/tmac32/tsetup32.1.8.15.dmg)
+The local archive and media vault are plain files in `tdata` and are not encrypted.
 
 ## Third-party
 
@@ -71,31 +69,8 @@ Version **1.8.15** was the last that supports older systems
 
 ## Build instructions
 
-* [Windows (32-bit and 64-bit)][win]
-* [macOS][mac]
-* [GNU/Linux using Docker][linux]
+* [Windows (32-bit and 64-bit)](docs/building-win.md)
+* [macOS](docs/building-mac.md)
+* [GNU/Linux using Docker](docs/building-linux.md)
 
-[//]: # (LINKS)
-[telegram]: https://telegram.org
-[telegram_desktop]: https://desktop.telegram.org
-[telegram_api]: https://core.telegram.org
-[telegram_proto]: https://core.telegram.org/mtproto
-[license]: LICENSE
-[win]: docs/building-win.md
-[mac]: docs/building-mac.md
-[linux]: docs/building-linux.md
-[preview_image]: https://github.com/telegramdesktop/tdesktop/blob/dev/docs/assets/preview.png "Preview of Telegram Desktop"
-[preview_image_url]: https://raw.githubusercontent.com/telegramdesktop/tdesktop/dev/docs/assets/preview.png
-
-## Thanks to
-
-<a href="https://depot.dev">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://depot.dev/assets/brand/1693758816/depot-logo-horizontal-on-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://depot.dev/assets/brand/1693758816/depot-logo-horizontal-on-light.svg">
-    <img alt="Depot" src="https://depot.dev/assets/brand/1693758816/depot-logo-horizontal-on-light.svg" width="150">
-  </picture>
-</a>
-
-CI infrastructure sponsored by [Depot](https://depot.dev) — fast GitHub Actions runners.
-
+CI builds Windows x64 with `.github/workflows/build-and-release.yml`.
