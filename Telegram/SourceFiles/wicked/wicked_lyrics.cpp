@@ -3,6 +3,7 @@ This file is part of WickedGram Desktop,
 an open-source fork of Telegram Desktop.
 */
 #include "wicked/wicked_lyrics.h"
+#include "wicked/wicked_lang.h"
 
 #include "window/window_session_controller.h"
 #include "media/player/media_player_instance.h"
@@ -96,7 +97,7 @@ LyricsResult LyricsHelper::ParseLrclibJson(
 		if (!res.lines.empty()) {
 			res.isSynced = true;
 			res.plainText = plain;
-			res.source = u"LRCLIB (Синхронизировано)"_q;
+			res.source = Wicked::Tr(u"LRCLIB (Синхронизировано)"_q, u"LRCLIB (Synced)"_q);
 			return res;
 		}
 	}
@@ -207,7 +208,7 @@ void LyricsBox(
 	const auto statusLabel = box->addRow(
 		object_ptr<Ui::FlatLabel>(
 			box,
-			u"Загрузка текста песни из LRCLIB..."_q,
+			Wicked::Tr(u"Загрузка текста песни из LRCLIB..."_q, u"Loading lyrics from LRCLIB..."_q),
 			st::boxDividerLabel),
 		st::settingsCheckboxPadding);
 
@@ -220,26 +221,26 @@ void LyricsBox(
 
 	LyricsHelper::Instance().fetchLyrics(title, artist, durationSecs, [=](const LyricsResult &result) {
 		if (!result.hasLyrics()) {
-			statusLabel->setText(u"Текст песни не найден в базе данных LRCLIB."_q);
+			statusLabel->setText(Wicked::Tr(u"Текст песни не найден в базе данных LRCLIB."_q, u"Lyrics not found in the LRCLIB database."_q));
 			return;
 		}
 
 		statusLabel->setText(result.source + (result.isSynced
-			? (u" ("_q + QString::number(result.lines.size()) + u" строк с таймкодами)"_q)
-			: u" (Обычный текст)"_q));
+			? (u" ("_q + QString::number(result.lines.size()) + Wicked::Tr(u" строк с таймкодами)"_q, u" timed lines)"_q))
+			: Wicked::Tr(u" (Обычный текст)"_q, u" (Plain text)"_q)));
 
 		contentLabel->setText(result.getFullText());
 
 		const auto copyBtn = box->addRow(
 			object_ptr<Ui::RoundButton>(
 				box,
-				rpl::single(u"Копировать текст песни"_q),
+				rpl::single(Wicked::Tr(u"Копировать текст песни"_q, u"Copy lyrics"_q)),
 				st::defaultBoxButton),
 			st::settingsCheckboxPadding);
 
 		copyBtn->setClickedCallback([=] {
 			QGuiApplication::clipboard()->setText(result.getFullText());
-			Ui::Toast::Show(u"Текст песни скопирован в буфер обмена"_q);
+			Ui::Toast::Show(Wicked::Tr(u"Текст песни скопирован в буфер обмена"_q, u"Lyrics copied to clipboard"_q));
 		});
 	});
 

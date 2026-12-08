@@ -6,6 +6,7 @@ For license and copyright information please follow this link:
 https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 */
 #include "history/history_item.h"
+#include "wicked/wicked_lang.h"
 
 #include "wicked/wicked_config.h"
 #include "wicked/wicked_vault.h"
@@ -2401,10 +2402,10 @@ void HistoryItem::markDeletedByRemote() {
 	_deletedByRemote = true;
 	Wicked::Archive::RecordDeleted(this);
 	auto text = originalText();
-	const auto deletedPrefix = u"🗑 [Удалено] "_q;
+	const auto deletedPrefix = Wicked::Tr(u"🗑 [Удалено] "_q, u"🗑 [Deleted] "_q);
 	if (text.text.isEmpty()) {
 		auto newText = TextWithEntities();
-		newText.text = u"🗑 [Удалено]"_q;
+		newText.text = Wicked::Tr(u"🗑 [Удалено]"_q, u"🗑 [Deleted]"_q);
 		newText.entities.push_back({
 			EntityType::Bold,
 			0,

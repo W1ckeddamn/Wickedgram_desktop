@@ -6,6 +6,7 @@ For license and copyright information please follow this link:
 https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 */
 #include "history/view/history_view_context_menu.h"
+#include "wicked/wicked_lang.h"
 
 #include "wicked/wicked_config.h"
 #include "wicked/wicked_lyrics.h"
@@ -503,7 +504,7 @@ void AddDocumentActions(
 		const auto controller = list->controller();
 		const auto song = document->song();
 		menu->addAction(
-			u"Текст песни (Lyrics)"_q,
+			Wicked::Tr(u"Текст песни (Lyrics)"_q, u"Lyrics"_q),
 			[=] {
 				Wicked::ShowLyricsBox(controller, song->title, song->performer, document->duration());
 			},

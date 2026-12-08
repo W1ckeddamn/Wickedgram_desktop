@@ -6,6 +6,7 @@ For license and copyright information please follow this link:
 https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 */
 #include "window/window_main_menu.h"
+#include "wicked/wicked_lang.h"
 
 #include "wicked/wicked_config.h"
 
@@ -781,7 +782,7 @@ void MainMenu::setupMenu() {
 	});
 
 	const auto ghostToggle = addAction(
-		rpl::single(u"Режим невидимки"_q),
+		rpl::single(Wicked::Tr(u"Режим невидимки"_q, u"Ghost mode"_q)),
 		{ &st::menuIconStealth }
 	)->toggleOn(Wicked::Config::GhostModeValue());
 	ghostToggle->toggledChanges(

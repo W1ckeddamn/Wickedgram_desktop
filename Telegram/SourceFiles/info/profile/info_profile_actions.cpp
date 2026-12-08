@@ -6,6 +6,7 @@ For license and copyright information please follow this link:
 https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 */
 #include "info/profile/info_profile_actions.h"
+#include "wicked/wicked_lang.h"
 
 #include "wicked/wicked_config.h"
 #include "wicked/wicked_regdate.h"
@@ -262,7 +263,7 @@ base::options::toggle ShowChannelJoinedBelowAbout({
 						}
 					}
 					using namespace Ui::Text;
-					value.append(Italic(u"📅 Регистрация: "_q + regDateStr));
+					value.append(Italic(Wicked::Tr(u"📅 Регистрация: "_q, u"📅 Registered: "_q) + regDateStr));
 				}
 			}
 			if (Wicked::Config::ShowOriginalName()) {
@@ -272,7 +273,7 @@ base::options::toggle ShowChannelJoinedBelowAbout({
 						value.append("\n");
 					}
 					using namespace Ui::Text;
-					value.append(Italic(u"👤 Исходное имя: "_q + origName));
+					value.append(Italic(Wicked::Tr(u"👤 Исходное имя: "_q, u"👤 Original name: "_q) + origName));
 				}
 			}
 		}

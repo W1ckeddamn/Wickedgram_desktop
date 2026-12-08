@@ -3,6 +3,7 @@ This file is part of WickedGram Desktop,
 an open-source fork of Telegram Desktop.
 */
 #include "wicked/wicked_chat_exporter.h"
+#include "wicked/wicked_lang.h"
 
 #include "storage/localstorage.h"
 
@@ -80,7 +81,7 @@ QString ChatExporter::FormatHtml(
 			out.append(u"    <div class=\"msg-text\">"_q + EscapeHtml(msg.text) + u"</div>\n"_q);
 		}
 		if (msg.isEdited && !msg.previousText.isEmpty()) {
-			out.append(u"    <div class=\"edits-details\">Было: "_q + EscapeHtml(msg.previousText) + u"</div>\n"_q);
+			out.append(u"    <div class=\"edits-details\">"_q + Wicked::Tr(u"Было: "_q, u"Was: "_q) + EscapeHtml(msg.previousText) + u"</div>\n"_q);
 		}
 		out.append(u"    <div class=\"msg-meta\">\n"_q);
 		if (msg.isDeleted) {
@@ -110,8 +111,8 @@ QString ChatExporter::FormatMarkdown(
 	for (const auto &msg : messages) {
 		const auto dateStr = QDateTime::fromSecsSinceEpoch(msg.date).toString(u"yyyy-MM-dd HH:mm:ss"_q);
 		auto tags = QString();
-		if (msg.isDeleted) tags += u" [🗑 УДАЛЕНО]"_q;
-		if (msg.isEdited) tags += u" [✏️ ИЗМЕНЕНО]"_q;
+		if (msg.isDeleted) tags += Wicked::Tr(u" [🗑 УДАЛЕНО]"_q, u" [🗑 DELETED]"_q);
+		if (msg.isEdited) tags += Wicked::Tr(u" [✏️ ИЗМЕНЕНО]"_q, u" [✏️ EDITED]"_q);
 
 		out.append(u"### **"_q + (msg.author.isEmpty() ? u"User"_q : msg.author) + u"** (" + dateStr + u", ID: " + QString::number(msg.id) + u")" + tags + u"\n"_q);
 		if (!msg.mediaDesc.isEmpty()) {
@@ -121,7 +122,7 @@ QString ChatExporter::FormatMarkdown(
 			out.append(msg.text + u"\n\n"_q);
 		}
 		if (msg.isEdited && !msg.previousText.isEmpty()) {
-			out.append(u"*Предыдущая редакция:* " + msg.previousText + u"\n\n"_q);
+			out.append(Wicked::Tr(u"*Предыдущая редакция:* "_q, u"*Previous version:* "_q) + msg.previousText + u"\n\n"_q);
 		}
 		out.append(u"---\n\n"_q);
 	}

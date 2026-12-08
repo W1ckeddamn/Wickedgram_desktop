@@ -1715,8 +1715,8 @@ void Filler::fill() {
 			+ ':' + QString::number(_peer->id.value);
 		const auto protectedChat = Wicked::Config::VaultChatProtected(key);
 		_addAction(protectedChat
-			? u"Разрешить автоочистку хранилища чата"_q
-			: u"Защитить хранилище чата от автоочистки"_q, [=] {
+			? Wicked::Tr(u"Разрешить автоочистку хранилища чата"_q, u"Allow chat storage auto-cleanup"_q)
+			: Wicked::Tr(u"Защитить хранилище чата от автоочистки"_q, u"Protect chat storage from auto-cleanup"_q), [=] {
 			Wicked::Config::SetVaultChatProtected(key, !protectedChat);
 		}, &st::menuIconArchive);
 		if (!Wicked::Archive::Deleted(_peer).empty()) {

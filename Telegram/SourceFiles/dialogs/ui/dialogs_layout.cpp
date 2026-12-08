@@ -6,6 +6,7 @@ For license and copyright information please follow this link:
 https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 */
 #include "dialogs/ui/dialogs_layout.h"
+#include "wicked/wicked_lang.h"
 
 #include "wicked/wicked_config.h"
 
@@ -621,7 +622,7 @@ void PaintRow(
 		p.setFont(st::dialogsTextFont);
 		p.setPen(context.active ? st::dialogsTextFgActive : st::dialogsTextFg);
 		p.drawTextLeft(nameleft, texttop, context.width,
-			st::dialogsTextFont->elided(u"Сообщения скрыты"_q, available));
+			st::dialogsTextFont->elided(Wicked::Tr(u"Сообщения скрыты"_q, u"Messages hidden"_q), available));
 	} else if (const auto folder = entry->asFolder()) {
 		const auto availableWidth = PaintWideCounter(
 			p,
@@ -919,7 +920,7 @@ void PaintRow(
 	if (streamer && Wicked::Config::StreamerHideDialogNames()) {
 		p.setPen(context.active ? st::dialogsNameFgActive : st::dialogsNameFg);
 		p.drawTextLeft(rectForName.left(), rectForName.top(), context.width,
-			st::semiboldFont->elided(u"Скрытый чат"_q, rectForName.width()));
+			st::semiboldFont->elided(Wicked::Tr(u"Скрытый чат"_q, u"Hidden chat"_q), rectForName.width()));
 	} else if (flags
 		& (Flag::SavedMessages
 			| Flag::RepliesMessages
