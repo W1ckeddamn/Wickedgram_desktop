@@ -8,6 +8,7 @@ https://github.com/W1ckeddamn/WickedGram/blob/dev/LEGAL
 
 using "ui/basic.style";
 using "ui/widgets/widgets.style";
+using "ui/layers/layers.style";
 using "boxes/boxes.style";
 
 agentProfilePadding: margins(22px, 10px, 22px, 10px);
@@ -29,15 +30,3 @@ agentProfileChatsStyle: FlatLabel(boxLabel) {
 	}
 }
 agentProfileButtonPadding: margins(0px, 8px, 0px, 8px);
-agentPermissionCheckbox: Checkbox(defaultBoxCheckbox) {
-	textFg: boxTextFg;
-	style: TextStyle(defaultTextStyle) {
-		font: font(13px);
-	}
-}
-agentTokenLabel: FlatLabel(boxLabel) {
-	style: TextStyle(defaultTextStyle) {
-		font: font(fsize, monospace);
-	}
-	textFg: msgFileThumbLinkFg;
-}

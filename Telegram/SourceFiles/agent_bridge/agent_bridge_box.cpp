@@ -7,7 +7,6 @@ an open-source fork of Telegram Desktop.
 
 #include "agent_bridge/agent_settings.h"
 #include "agent_bridge/agent_bridge.h"
-#include "agent_bridge/agent_policy.h"
 #include "lang/lang_keys.h"
 #include "ui/widgets/checkbox.h"
 #include "ui/widgets/labels.h"
@@ -23,86 +22,6 @@ an open-source fork of Telegram Desktop.
 #include <QtGui/QClipboard>
 
 namespace Agent {
-
-namespace {
-
-using namespace AgentBridge;
-
-void ShowProfilesList(not_null<Ui::GenericBox*> box, not_null<Policy*> policy) {
-	box->setTitle(tr::lng_agent_bridge_profiles());
-	
-	const auto container = box->verticalLayout();
-	
-	const auto &profiles = policy->profiles();
-	
-	if (profiles.empty()) {
-		box->addRow(
-			object_ptr<Ui::FlatLabel>(
-				box,
-				tr::lng_agent_bridge_no_profiles(),
-				st::boxLabel),
-			st::agentProfilePadding);
-	} else {
-		for (const auto &profile : profiles) {
-			const auto widget = container->add(
-				object_ptr<Ui::RippleButton>(
-					container,
-					st::defaultRippleAnimation),
-				st::agentProfilePadding);
-			
-			const auto inner = Ui::CreateChild<Ui::VerticalLayout>(widget);
-			
-			// Profile name
-			inner->add(
-				object_ptr<Ui::FlatLabel>(
-					inner,
-					rpl::single(profile.name),
-					st::agentProfileNameStyle));
-			
-			// Account info
-			const auto accountText = profile.enabled
-				? (u"Account: "_q + profile.accountId + u" • "_q + tr::lng_agent_bridge_enabled(tr::now))
-				: (u"Account: "_q + profile.accountId + u" • "_q + tr::lng_agent_bridge_disabled(tr::now));
-			
-			inner->add(
-				object_ptr<Ui::FlatLabel>(
-					inner,
-					rpl::single(accountText),
-					st::agentProfileAccountStyle));
-			
-			// Chats count
-			const auto chatsText = u"Chats: "_q + QString::number(profile.allowedChats.size());
-			inner->add(
-				object_ptr<Ui::FlatLabel>(
-					inner,
-					rpl::single(chatsText),
-					st::agentProfileChatsStyle));
-			
-			widget->setClickedCallback([=] {
-				// TODO: Open profile editor
-				Ui::Toast::Show(u"Profile editor coming soon"_q);
-			});
-			
-			inner->resizeToWidth(widget->width());
-			widget->heightValue(
-			) | rpl::start_with_next([=](int height) {
-				inner->resizeToWidth(widget->width());
-				inner->moveToLeft(0, 0);
-			}, widget->lifetime());
-		}
-	}
-	
-	box->addButton(tr::lng_agent_bridge_create_profile(), [=] {
-		// TODO: Show profile creation dialog
-		Ui::Toast::Show(u"Profile creation coming soon"_q);
-	});
-	
-	box->addButton(tr::lng_close(), [=] {
-		box->closeBox();
-	});
-}
-
-} // namespace
 
 void BridgeBox(not_null<Ui::GenericBox*> box) {
 	box->setTitle(tr::lng_agent_bridge_title());
