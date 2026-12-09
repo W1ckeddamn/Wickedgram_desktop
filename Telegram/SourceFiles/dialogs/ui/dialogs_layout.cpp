@@ -640,7 +640,7 @@ void PaintRow(
 		const auto available = PaintWideCounter(p, context, badgesState, texttop, namewidth, false);
 		p.setFont(st::dialogsTextFont);
 		p.setPen(context.active ? st::dialogsTextFgActive : st::dialogsTextFg);
-		p.drawTextLeft(nameleft, texttop, context.width,
+		Ui::DrawTextLeft(p, nameleft, texttop, context.width,
 			st::dialogsTextFont->elided(Wicked::Tr(u"Сообщения скрыты"_q, u"Messages hidden"_q), available));
 	} else if (const auto folder = entry->asFolder()) {
 		const auto availableWidth = PaintWideCounter(
@@ -952,7 +952,7 @@ void PaintRow(
 	};
 	if (streamer && Wicked::Config::StreamerHideDialogNames()) {
 		p.setPen(context.active ? st::dialogsNameFgActive : st::dialogsNameFg);
-		p.drawTextLeft(rectForName.left(), rectForName.top(), context.width,
+		Ui::DrawTextLeft(p, rectForName.left(), rectForName.top(), context.width,
 			st::semiboldFont->elided(Wicked::Tr(u"Скрытый чат"_q, u"Hidden chat"_q), rectForName.width()));
 	} else if (flags
 		& (Flag::SavedMessages

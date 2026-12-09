@@ -17,7 +17,7 @@ an open-source fork of Telegram Desktop.
 #include "styles/style_boxes.h"
 #include "styles/style_layers.h"
 #include "styles/style_settings.h"
-#include "styles/agent_bridge/agent_bridge.style"
+#include "styles/style_agent_bridge.h"
 
 #include <QtGui/QGuiApplication>
 #include <QtGui/QClipboard>

@@ -99,7 +99,7 @@ public:
 	void rotateToken(const QString &profileId, const QString &newTokenHash);
 	
 	// Configuration persistence
-	[[nodiscard]] bool loadFromSettings();
+	bool loadFromSettings();
 	[[nodiscard]] bool saveToSettings() const;
 	
 private:
