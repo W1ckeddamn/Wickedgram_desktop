@@ -26,6 +26,7 @@ an open-source fork of Telegram Desktop.
 #include "window/window_session_controller.h"
 #include "window/window_controller.h"
 
+#include "wicked/wicked_config.h"
 #include "wicked/wicked_regdate.h"
 #include "wicked/wicked_realname.h"
 #include "wicked/wicked_backup.h"
@@ -305,6 +306,16 @@ HttpResponse Bridge::handleStatus(const HttpRequest &req) {
 	res["bridge_listening"] = isRunning();
 	res["bridge_port"] = int(port());
 
+	using Config = Wicked::Config;
+	QJsonObject ghost;
+	ghost["enabled"] = Config::GhostMode();
+	ghost["hide_online"] = Config::ShouldHideOnline();
+	ghost["block_reads"] = Config::ShouldBlockReads();
+	ghost["block_story_views"] = Config::ShouldBlockStoryViews();
+	ghost["hide_typing"] = Config::ShouldHideTyping();
+	ghost["read_on_send"] = Config::ShouldReadOnSend();
+	res["ghost_mode"] = ghost;
+
 	const auto session = _session ? _session : Core::App().activeAccount().maybeSession();
 	if (session && session->user()) {
 		res["logged_in"] = true;
@@ -472,6 +483,8 @@ HttpResponse Bridge::handleSendMessage(const HttpRequest &req, const QString &ch
 	res["status"] = "ok";
 	res["chat_id"] = chatIdStr;
 	res["sent"] = true;
+	res["delivery"] = "queued";
+	res["chat_marked_read"] = Wicked::Config::ShouldReadOnSend();
 	return HttpResponse::Json(200, res);
 }
 
@@ -487,12 +500,16 @@ HttpResponse Bridge::handleMarkRead(const HttpRequest &req, const QString &chatI
 		return HttpResponse::Error(400, u"Invalid chat_id format"_q);
 	}
 
-	const auto history = session->data().history(PeerId(rawId));
-	session->data().histories().readInbox(history);
-
 	QJsonObject res;
 	res["status"] = "ok";
 	res["chat_id"] = chatIdStr;
+	if (Wicked::Config::ShouldBlockReads()) {
+		res["marked_read"] = false;
+		res["blocked_by"] = "ghost_mode";
+		return HttpResponse::Json(200, res);
+	}
+	const auto history = session->data().history(PeerId(rawId));
+	session->data().histories().readInbox(history);
 	res["marked_read"] = true;
 	return HttpResponse::Json(200, res);
 }
@@ -509,13 +526,18 @@ HttpResponse Bridge::handleSendTyping(const HttpRequest &req, const QString &cha
 		return HttpResponse::Error(400, u"Invalid chat_id format"_q);
 	}
 
-	const auto history = session->data().history(PeerId(rawId));
-	session->sendProgressManager().update(history, Api::SendProgressType::Typing);
-
 	QJsonObject res;
 	res["status"] = "ok";
 	res["chat_id"] = chatIdStr;
 	res["action"] = "typing";
+	if (Wicked::Config::ShouldHideTyping()) {
+		res["sent"] = false;
+		res["blocked_by"] = "ghost_mode";
+		return HttpResponse::Json(200, res);
+	}
+	const auto history = session->data().history(PeerId(rawId));
+	session->sendProgressManager().update(history, Api::SendProgressType::Typing);
+	res["sent"] = true;
 	return HttpResponse::Json(200, res);
 }
 

@@ -109,14 +109,15 @@ Config DiscoverConfig() {
 	}
 
 	// 2. Candidate configuration files
-	std::vector<std::wstring> candidates = {
-		L"tdata/wickedgram_agent.json",
-		L"../tdata/wickedgram_agent.json",
-		L"D:/WickedGram-dev/tdata/wickedgram_agent.json",
-		L"../WickedGram-dev/tdata/wickedgram_agent.json",
-		L"out/Debug/tdata/wickedgram_agent.json",
-		L"out/Release/tdata/wickedgram_agent.json"
-	};
+	std::vector<std::wstring> candidates;
+	wchar_t exePath[MAX_PATH] = { 0 };
+	const auto exeLength = GetModuleFileNameW(nullptr, exePath, MAX_PATH);
+	if (exeLength > 0 && exeLength < MAX_PATH) {
+		auto exeDir = std::wstring(exePath, exeLength);
+		exeDir.resize(exeDir.find_last_of(L"\\/") + 1);
+		candidates.push_back(exeDir + L"tdata/wickedgram_agent.json");
+	}
+	candidates.push_back(L"tdata/wickedgram_agent.json");
 
 	wchar_t appdata[MAX_PATH] = { 0 };
 	if (GetEnvironmentVariableW(L"APPDATA", appdata, MAX_PATH) > 0) {
