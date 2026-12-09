@@ -8,6 +8,8 @@ The source code is published under GPLv3 with OpenSSL exception, the license is 
 
 Builds are published on the [Releases page](https://github.com/W1ckeddamn/WickedGram/releases). Every successful `dev` build becomes a `dev-build-*` prerelease, and installed dev builds update themselves through a signed WickedGram update feed, see [docs/wickedgram-updates.md](docs/wickedgram-updates.md). WickedGram never installs official Telegram updates.
 
+The Windows zip is portable: it ships with a `TelegramForcePortable` folder, so WickedGram keeps its data in `tdata` next to `WickedGram.exe` instead of `%APPDATA%\Telegram Desktop`. To keep using an existing account from `%APPDATA%`, delete that folder before the first start, or move your old `tdata` next to the exe.
+
 ## Features
 
 All features are off or conservative by default and are configured in **Settings → WickedGram Settings**. The interface is in Russian for Russian language packs and in English otherwise.

@@ -301,6 +301,7 @@ jobs:
           mkdir -p "$DIST_DIR"
 
           cp "$OUT_DIR/Telegram.exe" "$DIST_DIR/WickedGram.exe"
+          mkdir -p "$DIST_DIR/TelegramForcePortable"
           if [ -f "$OUT_DIR/Updater.exe" ]; then
             cp "$OUT_DIR/Updater.exe" "$DIST_DIR/Updater.exe"
           fi
